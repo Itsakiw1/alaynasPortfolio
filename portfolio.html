@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · Architecture Portfolio</title>
+<meta name="description" content="Architecture portfolio: first-year studio work.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#E4E4E2; --ink:#3E3739; --muted:#817577; --line:#CFD1CC;
+    --pw:300px; --ph:388px; /* page size, set by script */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Jost","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;
+    display:flex; flex-direction:column; overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:22px 32px 0; letter-spacing:.04em;
+  }
+  header h1{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+  header span{font-size:12px;color:var(--muted)}
+
+  main{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0}
+
+  /* ---------- Book (spread view) ---------- */
+  .book{
+    position:relative; width:calc(var(--pw)*2); height:var(--ph);
+    perspective:2600px; transition:transform .7s cubic-bezier(.4,.1,.2,1);
+  }
+  .book.closed-front{transform:translateX(calc(var(--pw)*-0.5))}
+  .book.closed-back {transform:translateX(calc(var(--pw)*0.5))}
+  .leaf{
+    position:absolute; top:0; left:50%; width:50%; height:100%;
+    transform-origin:left center; transform-style:preserve-3d;
+    transition:transform .9s cubic-bezier(.45,.05,.25,1);
+    cursor:pointer;
+  }
+  .leaf.flipped{transform:rotateY(-180deg)}
+  .face{
+    position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    background:#fff; overflow:hidden;
+    box-shadow:0 16px 34px -18px rgba(62,55,57,.35);
+  }
+  .face img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+  .face.back{transform:rotateY(180deg)}
+  /* soft shading toward the spine */
+  .face.front::after,.face.back::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+  }
+  .face.front::after{background:linear-gradient(90deg,rgba(0,0,0,.10),rgba(0,0,0,0) 7%)}
+  .face.back::after {background:linear-gradient(270deg,rgba(0,0,0,.10),rgba(0,0,0,0) 7%)}
+  .face.blank{background:#fff}
+
+  /* ---------- Single page (phones) ---------- */
+  .strip{
+    display:none; width:100%; height:100%;
+    overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .strip::-webkit-scrollbar{display:none}
+  .strip .slide{
+    flex:0 0 100%; scroll-snap-align:center;
+    display:flex; align-items:center; justify-content:center; padding:12px 18px;
+  }
+  .strip img{max-width:100%;max-height:100%;box-shadow:0 12px 30px -14px rgba(62,55,57,.35);background:#fff}
+  body.single .book{display:none}
+  body.single .strip{display:flex}
+
+  /* ---------- Controls ---------- */
+  nav{
+    display:flex; align-items:center; justify-content:center; gap:22px;
+    padding:14px 0 22px; font-size:12px; letter-spacing:.06em; color:var(--muted);
+  }
+  nav button{
+    background:none; border:1px solid var(--line); color:var(--ink);
+    width:38px; height:38px; border-radius:50%; cursor:pointer; font-size:15px;
+    transition:background .2s, opacity .2s;
+  }
+  nav button:hover{background:#FAF9F2}
+  nav button:disabled{opacity:.3;cursor:default;background:none}
+  #counter{min-width:90px;text-align:center}
+  #fs{width:auto;border-radius:19px;padding:0 14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .hint{position:absolute;bottom:4px;width:100%;text-align:center;font-size:11px;color:var(--muted);opacity:.8}
+  .msg{font-size:13px;color:var(--muted);text-align:center;line-height:1.6;max-width:420px}
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="index.html" style="text-decoration:none;color:inherit">← Home</a> &nbsp;·&nbsp; Architecture Portfolio</h1>
+  <span>First-Year Studio · 2026</span>
+</header>
+
+<main id="stage">
+  <div class="book" id="book"></div>
+  <div class="strip" id="strip"></div>
+</main>
+
+<nav>
+  <button id="prev" aria-label="Previous page">&#8592;</button>
+  <span id="counter">—</span>
+  <button id="next" aria-label="Next page">&#8594;</button>
+  <button id="fs" aria-label="Full screen">Full screen</button>
+</nav>
+
+<script>
+/* ===== Settings =====
+   Put your page images in the "pages" folder named 1.jpg, 2.jpg, 3.jpg ...
+   The site counts them automatically, so adding or removing pages needs no code change. */
+const FOLDER = "pages/";
+const EXT = ".jpg";
+const MAX_PAGES = 60;
+const PAGE_RATIO = 1056 / 816;   // height / width of a letter page
+
+const book = document.getElementById("book");
+const strip = document.getElementById("strip");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+const counter = document.getElementById("counter");
+
+let pages = [];      // image URLs
+let leaves = [];     // leaf elements
+let flippedCount = 0;
+let single = false;
+let maxFlips = 0;   // last spread shows the final page on the right when the count is odd
+
+/* Find how many pages exist by loading 1.jpg, 2.jpg ... until one is missing */
+function probe(n){
+  return new Promise(res=>{
+    const img = new Image();
+    img.onload = ()=>res(true);
+    img.onerror = ()=>res(false);
+    img.src = FOLDER + n + EXT;
+  });
+}
+async function findPages(){
+  const found = [];
+  for(let n=1;n<=MAX_PAGES;n++){
+    if(await probe(n)) found.push(FOLDER + n + EXT); else break;
+  }
+  return found;
+}
+
+function img(src, alt){
+  const i = document.createElement("img");
+  i.src = src; i.alt = alt; i.draggable = false; i.loading = "eager";
+  return i;
+}
+
+/* Build the book: page 1 is the cover on the right, then pages pair up as spreads */
+function buildBook(){
+  const leafCount = Math.ceil(pages.length / 2);
+  for(let i=0;i<leafCount;i++){
+    const leaf = document.createElement("div");
+    leaf.className = "leaf";
+    const front = document.createElement("div");
+    front.className = "face front";
+    front.appendChild(img(pages[i*2], "Page " + (i*2+1)));
+    const back = document.createElement("div");
+    back.className = "face back";
+    if(pages[i*2+1]) back.appendChild(img(pages[i*2+1], "Page " + (i*2+2)));
+    else back.classList.add("blank");
+    leaf.append(front, back);
+    leaf.addEventListener("click", ()=>{
+      if(leaf.classList.contains("flipped")) go(-1);
+      else if(leaves.indexOf(leaf) === flippedCount) go(1);
+    });
+    book.appendChild(leaf);
+    leaves.push(leaf);
+  }
+}
+
+function buildStrip(){
+  pages.forEach((src,i)=>{
+    const s = document.createElement("div");
+    s.className = "slide";
+    s.appendChild(img(src, "Page " + (i+1)));
+    strip.appendChild(s);
+  });
+  strip.addEventListener("scroll", ()=>{ if(single) update(); }, {passive:true});
+}
+
+function stack(){
+  // unflipped leaves: first one on top; flipped leaves: last flipped on top
+  leaves.forEach((leaf,i)=>{
+    leaf.style.zIndex = leaf.classList.contains("flipped") ? (i+1) : (leaves.length - i + leaves.length);
+  });
+}
+
+function go(dir){
+  if(single){
+    const w = strip.clientWidth;
+    strip.scrollBy({left: dir * w, behavior:"smooth"});
+    return;
+  }
+  if(dir>0 && flippedCount < maxFlips){
+    const leaf = leaves[flippedCount];
+    leaf.style.zIndex = 999;
+    leaf.classList.add("flipped");
+    flippedCount++;
+    setTimeout(stack, 450);
+  } else if(dir<0 && flippedCount > 0){
+    flippedCount--;
+    const leaf = leaves[flippedCount];
+    leaf.style.zIndex = 999;
+    leaf.classList.remove("flipped");
+    setTimeout(stack, 450);
+  }
+  update();
+}
+
+function update(){
+  const total = pages.length;
+  if(single){
+    const idx = Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth));
+    counter.textContent = (idx+1) + " / " + total;
+    prevBtn.disabled = idx <= 0;
+    nextBtn.disabled = idx >= total-1;
+    return;
+  }
+  book.classList.toggle("closed-front", flippedCount === 0);
+  book.classList.toggle("closed-back", flippedCount === leaves.length && total % 2 === 0);
+  if(flippedCount === 0) counter.textContent = "Cover";
+  else{
+    const left = flippedCount*2, right = left+1;
+    counter.textContent = right <= total ? left + "–" + right + " / " + total : left + " / " + total;
+  }
+  prevBtn.disabled = flippedCount === 0;
+  nextBtn.disabled = flippedCount === maxFlips;
+}
+
+function layout(){
+  const stage = document.getElementById("stage");
+  const W = stage.clientWidth, H = stage.clientHeight;
+  single = W < 720;
+  document.body.classList.toggle("single", single);
+  if(!single){
+    let ph = H * 0.92;
+    let pw = ph / PAGE_RATIO;
+    if(pw*2 > W*0.9){ pw = W*0.9/2; ph = pw*PAGE_RATIO; }
+    document.documentElement.style.setProperty("--pw", pw+"px");
+    document.documentElement.style.setProperty("--ph", ph+"px");
+  }
+  update();
+}
+
+/* keyboard + swipe */
+document.addEventListener("keydown", e=>{
+  if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){ e.preventDefault(); go(1); }
+  if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); go(-1); }
+});
+let tx=null;
+book.addEventListener("touchstart", e=>{ tx=e.touches[0].clientX; }, {passive:true});
+book.addEventListener("touchend", e=>{
+  if(tx===null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if(Math.abs(dx)>40) go(dx<0?1:-1);
+  tx=null;
+});
+prevBtn.onclick = ()=>go(-1);
+nextBtn.onclick = ()=>go(1);
+document.getElementById("fs").onclick = ()=>{
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+};
+window.addEventListener("resize", layout);
+
+(async function init(){
+  pages = await findPages();
+  if(!pages.length){
+    book.style.display="none";
+    document.getElementById("stage").innerHTML =
+      '<p class="msg">No pages found. Add your page images to the <b>pages</b> folder as 1.jpg, 2.jpg, 3.jpg …</p>';
+    return;
+  }
+  buildBook();
+  maxFlips = pages.length % 2 ? leaves.length - 1 : leaves.length;
+  buildStrip();
+  stack();
+  layout();
+})();
+</script>
+</body>
+</html>

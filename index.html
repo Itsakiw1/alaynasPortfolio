@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Portfolio</title>
+<meta name="description" content="Architecture portfolio: first-year studio work.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* Soft Serenity palette */
+  :root{ --ivory:#FAF9F2; --mist:#E4E4E2; --sage:#CFD1CC; --taupe:#A5A2A1; --mauve:#817577;
+         --bg:var(--ivory); --ink:#3E3739; --muted:var(--mauve); --line:var(--sage);
+         --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif; --sans:"Jost","Helvetica Neue",Helvetica,Arial,sans-serif; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  /* top bar */
+  .bar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:baseline;
+       padding:22px 32px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;}
+  .bar b{font-weight:500;letter-spacing:.18em}
+  .bar nav a{text-decoration:none;margin-left:22px;color:var(--muted)}
+  .bar nav a:hover{color:var(--ink)}
+
+  /* hero */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 32px 9vh}
+  .hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(52px,10vw,148px);line-height:.9;letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--mauve)}
+  .hero p{margin-top:30px;max-width:420px;font-size:15px;line-height:1.75;color:var(--ink);opacity:.8}
+  .hero .cue{margin-top:48px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .hero .cue::after{content:"";display:block;width:1px;height:46px;background:var(--muted);margin-top:12px;animation:cue 2s ease-in-out infinite}
+  @keyframes cue{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+  /* 3D scroll section */
+  .model{position:relative;height:520vh}
+  .sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .caption{position:absolute;left:32px;bottom:9vh;max-width:330px;pointer-events:none}
+  .caption .num{font-size:11px;letter-spacing:.14em;color:var(--muted)}
+  .caption h2{font-family:var(--serif);font-weight:400;font-size:38px;margin:8px 0 10px}
+  .caption p{font-size:14px;line-height:1.7;color:var(--ink);opacity:.8}
+  .caption{transition:opacity .45s ease, transform .45s ease}
+  .caption.out{opacity:0;transform:translateY(10px)}
+  .progress{position:absolute;right:32px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+  .progress i{display:block;width:6px;height:6px;border-radius:50%;border:1px solid var(--muted);transition:background .3s}
+  .progress i.on{background:var(--mauve);border-color:var(--mauve)}
+  .label{position:absolute;right:32px;bottom:9vh;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:right}
+
+  /* portfolio call-to-action */
+  .open{background:var(--mist);min-height:100vh;display:flex;align-items:center;justify-content:center;gap:7vw;padding:12vh 32px;flex-wrap:wrap}
+  .open .text{max-width:360px}
+  .open .text .num{font-size:11px;letter-spacing:.14em;color:var(--muted)}
+  .open h2{font-family:var(--serif);font-weight:300;font-size:clamp(42px,6vw,76px);line-height:.95;margin:12px 0 18px}
+  .open h2 em{font-style:italic;color:var(--mauve)}
+  .open p{font-size:15px;line-height:1.75;color:var(--ink);opacity:.8}
+  .open .btn{display:inline-block;margin-top:26px;padding:13px 22px;border:1px solid var(--mauve);color:var(--ink);border-radius:30px;
+             font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
+  .open .btn:hover{background:var(--mauve);color:var(--ivory)}
+  .cover{display:block;width:min(340px,70vw);aspect-ratio:816/1056;background:#fff center/cover no-repeat;
+         box-shadow:0 30px 60px -28px rgba(62,55,57,.45);transform:perspective(1200px) rotateY(-14deg) rotateX(4deg);
+         transition:transform .6s cubic-bezier(.3,.1,.2,1),box-shadow .6s}
+  .cover:hover{transform:perspective(1200px) rotateY(-4deg) rotateX(1deg) translateY(-6px);box-shadow:0 40px 70px -28px rgba(0,0,0,.5)}
+
+  footer{padding:30px 32px;font-size:11px;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between;background:var(--mist);border-top:1px solid var(--line)}
+
+  @media (max-width:640px){
+    .bar{padding:18px 20px}.hero,.open{padding-left:20px;padding-right:20px}
+    .caption{left:20px;right:20px;bottom:7vh}.label{display:none}.progress{right:14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <b>Architecture Portfolio</b>
+  <nav><a href="#model">Model</a><a href="portfolio.html">Portfolio</a></nav>
+</header>
+
+<section class="hero">
+  <h1>Seeing,<br><em>making,</em><br>building.</h1>
+  <p>First-year architecture studio work: drawing from observation, a kit-of-parts wall, and a small cafe about light and gathering.</p>
+  <div class="cue">Scroll</div>
+</section>
+
+<section class="model" id="model">
+  <div class="sticky">
+    <canvas id="gl" aria-label="Rotating axonometric model of the café"></canvas>
+    <div class="progress" id="dots"></div>
+    <div class="label">Social Space Café<br>Axonometric</div>
+    <div class="caption" id="cap">
+      <div class="num" id="capNum">01</div>
+      <h2 id="capTitle">Ground</h2>
+      <p id="capText"></p>
+    </div>
+  </div>
+</section>
+
+<section class="open" id="portfolio">
+  <a class="cover" id="cover" href="portfolio.html" aria-label="Open the portfolio"></a>
+  <div class="text">
+    <div class="num">PORTFOLIO</div>
+    <h2>Open the <em>book</em></h2>
+    <p>Three modules of first-year studio work, from observation drawings to the finished café. Flip through it page by page.</p>
+    <a class="btn" href="portfolio.html">Open portfolio →</a>
+  </div>
+</section>
+
+<footer><span>First-Year Studio · 2026</span><a href="#top" onclick="window.scrollTo({top:0});return false;">Back to top ↑</a></footer>
+
+<script>
+/* ============================================================
+   THE MODEL
+   model.stl (exported from Shapr3D) is loaded from this folder.
+   Each separate body in the file appears one after another as you
+   scroll, from the ground up. Captions change by height in the model.
+   ============================================================ */
+const MODEL_FILE = "model.stl";
+const Z_UP = true;          // Shapr3D exports with Z pointing up
+/* Captions: each one starts showing when parts at or above "fromHeight"
+   (a fraction of the model's height, 0 = ground, 1 = top) begin to appear. */
+const CAPTIONS = [
+  { from:0.00, title:"Ground", text:"The base block, the entry stair and the planter set the café on its site." },
+  { from:0.30, title:"Framed room", text:"An upper room cantilevers past the block. Its open frame looks out over the entry." },
+  { from:0.78, title:"Roof plane", text:"One roof plane ties the framed room to the back wall, sheltering the main space." },
+  { from:0.81, title:"Light slats", text:"Slats on the roof filter daylight into moving stripes across the floor." },
+];
+const ELEVATION = 30;       // degrees above the horizon (axonometric)
+const SPIN = 300;           // degrees of rotation over the whole scroll
+const START_ANGLE = 35;     // starting azimuth in degrees
+const MODEL_SIZE = 11;      // longest side of the model on screen, in scene units
+
+/* ---------------- captions + dots ---------------- */
+const dots = document.getElementById("dots");
+CAPTIONS.forEach(()=>dots.appendChild(document.createElement("i")));
+const cap = document.getElementById("cap"), capNum = document.getElementById("capNum"),
+      capTitle = document.getElementById("capTitle"), capText = document.getElementById("capText");
+let shownStage = -1;
+function setCaption(i){
+  if(i===shownStage) return;
+  shownStage = i;
+  cap.classList.add("out");
+  setTimeout(()=>{
+    capNum.textContent = String(i+1).padStart(2,"0") + " / " + String(CAPTIONS.length).padStart(2,"0");
+    capTitle.textContent = CAPTIONS[i].title;
+    capText.textContent = CAPTIONS[i].text;
+    cap.classList.remove("out");
+  }, 220);
+  [...dots.children].forEach((d,k)=>d.classList.toggle("on", k<=i));
+}
+
+/* ---------------- WebGL ---------------- */
+const canvas = document.getElementById("gl");
+const gl = canvas.getContext("webgl", {antialias:true, alpha:true});
+function shader(type, src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
+  if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; }
+function program(vs, fs){ const p=gl.createProgram(); gl.attachShader(p,shader(gl.VERTEX_SHADER,vs));
+  gl.attachShader(p,shader(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(p); return p; }
+const VS = `
+attribute vec3 pos; attribute vec3 nrm;
+uniform mat4 vp; uniform float grow;
+varying vec3 vN;
+void main(){ vN = nrm; vec3 p = pos; p.y += (1.0 - grow) * 4.0; gl_Position = vp * vec4(p, 1.0); }`;
+const FS_FACE = `
+precision mediump float;
+varying vec3 vN; uniform vec3 light; uniform float alpha;
+void main(){
+  float d = max(dot(normalize(vN), light), 0.0);
+  float top = max(vN.y, 0.0);
+  vec3 ivory = vec3(0.980, 0.976, 0.949);   // #FAF9F2
+  vec3 sage  = vec3(0.812, 0.820, 0.800);   // #CFD1CC
+  gl_FragColor = vec4(mix(sage, ivory, clamp(0.35 + 0.65*d + 0.2*top, 0.0, 1.0)), alpha);
+}`;
+const FS_LINE = `precision mediump float; uniform float alpha;
+void main(){ gl_FragColor = vec4(0.42,0.37,0.38, 0.9*alpha); }   // deep mauve edges`;
+
+let faceProg, lineProg, parts = [], target3 = [0,0,0];
+
+/* ---- read a binary or text STL into triangles ---- */
+function parseSTL(buf){
+  const dv = new DataView(buf), n = dv.getUint32(80, true);
+  const tris = [];
+  if(84 + n*50 === buf.byteLength){
+    for(let i=0;i<n;i++){
+      const o = 84 + i*50 + 12, t = [];
+      for(let k=0;k<3;k++) t.push([dv.getFloat32(o+k*12,true), dv.getFloat32(o+k*12+4,true), dv.getFloat32(o+k*12+8,true)]);
+      tris.push(t);
+    }
+  } else {
+    const txt = new TextDecoder().decode(buf), re = /vertex\s+(\S+)\s+(\S+)\s+(\S+)/g; let m, t=[];
+    while((m = re.exec(txt))){ t.push([+m[1],+m[2],+m[3]]); if(t.length===3){ tris.push(t); t=[]; } }
+  }
+  // Z-up to Y-up
+  return Z_UP ? tris.map(t=>t.map(([x,y,z])=>[x, z, -y])) : tris;
+}
+
+/* ---- split triangles into separate bodies (connected pieces) ---- */
+function splitBodies(tris){
+  const key = p => p.map(c=>Math.round(c*100)).join(",");
+  const ids = new Map(), parent = [];
+  const id = p => { const k=key(p); if(!ids.has(k)){ ids.set(k, parent.length); parent.push(parent.length); } return ids.get(k); };
+  const find = x => { while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; };
+  const tv = tris.map(t => t.map(id));
+  tv.forEach(([a,b,c])=>{ parent[find(b)]=find(a); parent[find(c)]=find(a); });
+  const groups = new Map();
+  tv.forEach((t,i)=>{ const r=find(t[0]); if(!groups.has(r)) groups.set(r,[]); groups.get(r).push(tris[i]); });
+  return [...groups.values()];
+}
+
+/* ---- outlines: draw an edge where the surface folds (or ends) ---- */
+function featureEdges(tris){
+  const key = p => p.map(c=>Math.round(c*1000)).join(",");
+  const edges = new Map(), out = [];
+  tris.forEach(t=>{
+    const n = norm(cross(sub(t[1],t[0]), sub(t[2],t[0])));
+    for(let k=0;k<3;k++){
+      const a=t[k], b=t[(k+1)%3], ka=key(a), kb=key(b), ek = ka<kb ? ka+"|"+kb : kb+"|"+ka;
+      if(!edges.has(ek)) edges.set(ek, {a, b, normals:[]});
+      edges.get(ek).normals.push(n);
+    }
+  });
+  for(const e of edges.values()){
+    const ns = e.normals;
+    let sharp = ns.length < 2;
+    for(let i=1;i<ns.length && !sharp;i++) if(dot(ns[0], ns[i]) < 0.94) sharp = true;
+    if(sharp) out.push(...e.a, ...e.b);
+  }
+  return out;
+}
+
+function upload(tris, lines){
+  const data = [];
+  tris.forEach(t=>{ const n = norm(cross(sub(t[1],t[0]), sub(t[2],t[0]))); t.forEach(p=>data.push(...p, ...n)); });
+  const tb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, tb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+  const lb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, lb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(lines), gl.STATIC_DRAW);
+  return {tb, tn: data.length/6, lb, ln: lines.length/3};
+}
+
+function boxTris([x0,y0,z0,x1,y1,z1]){
+  const v=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
+  const q=[[4,5,6,7],[1,0,3,2],[5,1,2,6],[0,4,7,3],[7,6,2,3],[0,1,5,4]], t=[];
+  q.forEach(f=>{ t.push([v[f[0]],v[f[1]],v[f[2]]], [v[f[0]],v[f[2]],v[f[3]]]); });
+  return t;
+}
+
+async function loadModel(){
+  let bodies;
+  try{
+    const res = await fetch(MODEL_FILE); if(!res.ok) throw 0;
+    bodies = splitBodies(parseSTL(await res.arrayBuffer()));
+  }catch(e){
+    bodies = [boxTris([-2,0,-2, 2,3,2])];     // placeholder if the file is missing
+  }
+  // fit: centre on the ground, scale the longest side to MODEL_SIZE
+  const all = bodies.flat(2);
+  const mn=[0,1,2].map(i=>Math.min(...all.map(p=>p[i]))), mx=[0,1,2].map(i=>Math.max(...all.map(p=>p[i])));
+  const s = MODEL_SIZE / Math.max(mx[0]-mn[0], mx[2]-mn[2], mx[1]-mn[1]);
+  const cx=(mn[0]+mx[0])/2, cz=(mn[2]+mx[2])/2;
+  const fit = p => [(p[0]-cx)*s, (p[1]-mn[1])*s, (p[2]-cz)*s];
+  bodies = bodies.map(b => b.map(t => t.map(fit)));
+  const H = (mx[1]-mn[1])*s;
+  target3 = [0, H*0.45, 0];
+
+  // ground plate under the model
+  const w = (mx[0]-mn[0])*s/2 + 0.8, d = (mx[2]-mn[2])*s/2 + 0.8;
+  const plate = boxTris([-w, -0.35, -d, w, 0, d]);
+
+  // order bodies from the ground up so the model "builds" as you scroll
+  const info = bodies.map(b => { const ys=b.flat().map(p=>p[1]); return {b, low:Math.min(...ys), high:Math.max(...ys)}; });
+  info.sort((p,q)=> p.low-q.low || p.high-q.high);
+  const list = [{b:plate, low:-1}].concat(info);
+  parts = list.map(o => ({ ...upload(o.b, featureEdges(o.b)), low: Math.max(0, o.low)/H }));
+}
+
+function initGL(){
+  faceProg = program(VS, FS_FACE); lineProg = program(VS, FS_LINE);
+  gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+}
+
+/* matrices */
+function mul(a,b){ const r=new Array(16).fill(0);
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++) r[j*4+i]+=a[k*4+i]*b[j*4+k]; return r; }
+function lookAt(eye,t,up){ const z=norm(sub(eye,t)), x=norm(cross(up,z)), y=cross(z,x);
+  return [x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0, -dot(x,eye),-dot(y,eye),-dot(z,eye),1]; }
+function ortho(l,r,b,t,n,f){ return [2/(r-l),0,0,0, 0,2/(t-b),0,0, 0,0,-2/(f-n),0, -(r+l)/(r-l),-(t+b)/(t-b),-(f+n)/(f-n),1]; }
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const norm=a=>{const l=Math.hypot(...a)||1;return [a[0]/l,a[1]/l,a[2]/l];};
+const ease=t=>t<=0?0:t>=1?1:1-Math.pow(1-t,3);
+
+function resize(){
+  const dpr=Math.min(window.devicePixelRatio||1,2), w=canvas.clientWidth, h=canvas.clientHeight;
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){ canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr); }
+  gl.viewport(0,0,canvas.width,canvas.height);
+}
+
+function bind(prog, sb, lines){
+  gl.bindBuffer(gl.ARRAY_BUFFER, lines ? sb.lb : sb.tb);
+  const a = gl.getAttribLocation(prog,"pos"); gl.enableVertexAttribArray(a);
+  gl.vertexAttribPointer(a,3,gl.FLOAT,false,lines?12:24,0);
+  const b = gl.getAttribLocation(prog,"nrm");
+  if(b>=0){ if(lines) gl.disableVertexAttribArray(b); else { gl.enableVertexAttribArray(b); gl.vertexAttribPointer(b,3,gl.FLOAT,false,24,12); } }
+}
+
+function draw(progress){
+  resize();
+  gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  if(!parts.length) return;
+  const az=(START_ANGLE+SPIN*progress)*Math.PI/180, el=ELEVATION*Math.PI/180;
+  const eye=[target3[0]+Math.cos(el)*Math.cos(az)*40, target3[1]+Math.sin(el)*40, target3[2]+Math.cos(el)*Math.sin(az)*40];
+  const aspect=canvas.width/canvas.height;
+  let halfW=8.6, halfH=halfW/aspect; if(halfH<6.6){ halfH=6.6; halfW=halfH*aspect; }
+  const shiftX = aspect>1.2 ? -halfW*0.12 : 0;
+  const vp = mul(ortho(-halfW+shiftX, halfW+shiftX, -halfH, halfH, 0.1, 100), lookAt(eye, target3, [0,1,0]));
+  const light = norm([Math.cos(az+0.75)*0.8, 0.9, Math.sin(az+0.75)*0.8]);
+
+  // parts appear across the first 72% of the scroll
+  const n=parts.length, span=0.72/n;
+  let lowest = 0;
+  for(let i=0;i<n;i++){
+    const g = ease((progress - i*span)/(span*2.5));
+    if(g<=0) continue;
+    lowest = Math.max(lowest, parts[i].low);
+    const sb = parts[i], al = Math.min(1, g*1.6);
+    gl.useProgram(faceProg);
+    gl.uniformMatrix4fv(gl.getUniformLocation(faceProg,"vp"),false,vp);
+    gl.uniform1f(gl.getUniformLocation(faceProg,"grow"),g);
+    gl.uniform1f(gl.getUniformLocation(faceProg,"alpha"),al);
+    gl.uniform3fv(gl.getUniformLocation(faceProg,"light"),light);
+    bind(faceProg, sb, false);
+    gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5,1.5);
+    gl.drawArrays(gl.TRIANGLES,0,sb.tn);
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+    gl.useProgram(lineProg);
+    gl.uniformMatrix4fv(gl.getUniformLocation(lineProg,"vp"),false,vp);
+    gl.uniform1f(gl.getUniformLocation(lineProg,"grow"),g);
+    gl.uniform1f(gl.getUniformLocation(lineProg,"alpha"),al);
+    bind(lineProg, sb, true);
+    gl.drawArrays(gl.LINES,0,sb.ln);
+  }
+  let c=0; CAPTIONS.forEach((k,i)=>{ if(lowest >= k.from) c=i; });
+  setCaption(c);
+}
+
+/* ---------------- scroll ---------------- */
+const section=document.getElementById("model");
+let target=0, shown=0;
+function readScroll(){ const r=section.getBoundingClientRect(), total=section.offsetHeight-window.innerHeight;
+  target=Math.min(1,Math.max(0,-r.top/total)); }
+function loop(){ shown+=(target-shown)*0.09; if(Math.abs(target-shown)<0.0004) shown=target; draw(shown); requestAnimationFrame(loop); }
+
+if(gl){
+  initGL();
+  loadModel().then(()=>{ readScroll(); });
+  window.addEventListener("scroll",readScroll,{passive:true});
+  window.addEventListener("resize",readScroll);
+  readScroll(); loop();
+} else {
+  canvas.replaceWith(Object.assign(document.createElement("p"),
+    {textContent:"Your browser can’t show the 3D model.", style:"position:absolute;top:45%;width:100%;text-align:center;color:#817577"}));
+}
+
+/* cover image for the portfolio link */
+const probe=new Image();
+probe.onload=()=>{ document.getElementById("cover").style.backgroundImage="url(pages/1.jpg)"; };
+probe.src="pages/1.jpg";
+</script>
+</body>
+</html>
