@@ -63,6 +63,52 @@
          transition:transform .6s cubic-bezier(.3,.1,.2,1),box-shadow .6s}
   .cover:hover{transform:perspective(1200px) rotateY(-4deg) rotateX(1deg) translateY(-6px);box-shadow:0 40px 70px -28px rgba(0,0,0,.5)}
 
+  /* ----- 3D controls ----- */
+  .controls{position:absolute;top:78px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+            font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);z-index:2;width:max-content;max-width:92vw}
+  .controls button{background:rgba(250,249,242,.85);border:1px solid var(--sage);color:var(--ink);border-radius:20px;padding:8px 14px;
+            font:inherit;letter-spacing:.08em;cursor:pointer;transition:background .2s,color .2s}
+  .controls button:hover,.controls button.on{background:var(--mauve);color:var(--ivory);border-color:var(--mauve)}
+  .controls .hint{transition:opacity .5s}.controls .hint.gone{opacity:0}
+  .sun{display:flex;align-items:center;gap:8px;background:rgba(250,249,242,.85);border:1px solid var(--sage);border-radius:20px;padding:5px 12px}
+  .sun span{font-size:14px;color:var(--mauve)} .sun b{font-weight:400;min-width:62px;color:var(--ink)}
+  .sun input{-webkit-appearance:none;appearance:none;width:130px;height:2px;background:var(--sage);outline:none}
+  .sun input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--mauve);cursor:pointer;border:2px solid var(--ivory)}
+  .sun input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--mauve);cursor:pointer;border:2px solid var(--ivory)}
+  @media (max-width:640px){ .controls{top:64px;gap:6px}.controls .hint{display:none}.sun input{width:90px} }
+  /* ----- drawing → model compare ----- */
+  .compare,.notes{padding:16vh 32px;max-width:1200px;margin:0 auto}
+  .cmp-head{margin-bottom:28px}
+  .cmp-head .num{font-size:11px;letter-spacing:.14em;color:var(--muted)}
+  .cmp-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,5vw,64px);line-height:1;margin:10px 0 12px}
+  .cmp-head h2 em{font-style:italic;color:var(--mauve)}
+  .cmp-head p{font-size:14px;color:var(--ink);opacity:.75}
+  .cmp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .cmp-tabs button{background:none;border:1px solid var(--sage);border-radius:20px;padding:8px 14px;font:inherit;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+  .cmp-tabs button.on,.cmp-tabs button:hover{background:var(--mauve);border-color:var(--mauve);color:var(--ivory)}
+  .cmp{position:relative;aspect-ratio:4/3;width:min(100%,calc(72vh*4/3));overflow:hidden;background:#fff;box-shadow:0 30px 60px -34px rgba(62,55,57,.5);user-select:none}
+  .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .cmp .cmp-a{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+  .cmp-line{position:absolute;top:0;bottom:0;left:var(--x);width:1px;background:var(--ivory);box-shadow:0 0 0 .5px rgba(62,55,57,.4);pointer-events:none}
+  .cmp-line span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--ivory);
+                 color:var(--mauve);display:flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:.1em;box-shadow:0 6px 18px -6px rgba(62,55,57,.5)}
+  .cmp .tag{position:absolute;top:14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:rgba(250,249,242,.88);padding:5px 9px;color:var(--ink)}
+  .cmp .tag.l{left:14px}.cmp .tag.r{right:14px}
+  .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;-webkit-appearance:none;appearance:none}
+  .cmp-cap{margin-top:14px;font-size:13px;color:var(--muted);font-style:italic}
+
+  /* ----- look closer notes ----- */
+  .note-grid{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:start}
+  .noted figcaption{margin-top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .noted-img{position:relative;box-shadow:0 30px 60px -34px rgba(62,55,57,.5)}
+  .noted-img img{display:block;width:100%}
+  .dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:none;cursor:pointer;
+       background:var(--mauve);color:var(--ivory);font:inherit;font-size:12px;outline:2px solid var(--ivory);box-shadow:0 0 0 6px rgba(129,117,119,.25);animation:pulse 2.4s ease-in-out infinite}
+  .dot.open{background:var(--ink);animation:none}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(129,117,119,.30)}50%{box-shadow:0 0 0 11px rgba(129,117,119,0)}}
+  .note-pop{position:absolute;z-index:3;width:min(240px,60vw);background:var(--ivory);color:var(--ink);font-size:13px;line-height:1.55;
+            padding:12px 14px;box-shadow:0 14px 34px -12px rgba(62,55,57,.45);border-left:2px solid var(--mauve)}
+  @media (max-width:760px){ .note-grid{grid-template-columns:1fr;gap:56px} .compare,.notes{padding:12vh 20px} }
   /* ----- the thread ----- */
   .thread{position:relative;height:420vh}
   .thread .sticky{display:flex;flex-direction:column;justify-content:center}
@@ -71,10 +117,10 @@
   .thread-head h2,.iter-text h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,5vw,64px);line-height:1;margin-top:10px}
   .thread-head h2 em,.iter-text h2 em{font-style:italic;color:var(--mauve)}
   .track{position:relative;display:flex;gap:6vw;padding:0 32px 0 max(32px,30vw);will-change:transform;align-items:flex-start}
-  .step{flex:0 0 auto;width:min(300px,62vw);opacity:.25;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;position:relative;z-index:1}
+  .step{flex:0 0 auto;opacity:.25;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;position:relative;z-index:1}
   .step.on{opacity:1;transform:none}
-  .step img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--mist);box-shadow:0 24px 50px -30px rgba(62,55,57,.5)}
-  .step figcaption{margin-top:24px;font-size:14px;line-height:1.65;color:var(--ink);max-width:280px}
+  .step img{height:min(46vh,420px);width:auto;max-width:78vw;object-fit:contain;display:block;background:var(--mist);box-shadow:0 24px 50px -30px rgba(62,55,57,.5)}
+  .step figcaption{margin-top:24px;font-size:14px;line-height:1.65;color:var(--ink);width:min(300px,70vw)}
   .step figcaption span{display:block;font-family:var(--serif);font-size:24px;color:var(--mauve);margin-bottom:4px}
   .line{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
   .line path{fill:none;stroke:var(--mauve);stroke-width:1.2;opacity:.7}
@@ -142,11 +188,38 @@
   </div>
 </section>
 
+<!-- ===== DRAWING → MODEL: drag to compare ===== -->
+<section class="compare" id="compare">
+  <div class="cmp-head">
+    <div class="num">DRAWING → MODEL</div>
+    <h2>From <em>line</em> to <em>form</em></h2>
+    <p>Drag the divider to compare a drawing with the model it became.</p>
+  </div>
+  <div class="cmp-tabs" role="tablist">
+    <button class="on" data-i="0">Bottle → wire</button>
+    <button data-i="1">Gesture → form</button>
+    <button data-i="2">Axon → café</button>
+  </div>
+  <div class="cmp" id="cmp" style="--x:50%">
+    <img class="cmp-b" src="img/cmp-1b.jpg" alt="Model">
+    <img class="cmp-a" src="img/cmp-1a.jpg" alt="Drawing">
+    <div class="cmp-line"><span>‹ ›</span></div>
+    <span class="tag l">Drawing</span><span class="tag r">Model</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare drawing and model">
+  </div>
+  <p class="cmp-cap" id="cmpCap">Observation sketches of a pump bottle, and the wire composition rebuilt from its layers.</p>
+</section>
+
 <section class="model" id="model" data-model="module2.stl" data-mode="order" data-start="215" data-size="8.2">
   <div class="sticky">
     <canvas class="gl" aria-label="Rotating axonometric model of the Module 2 kit-of-parts wall"></canvas>
     <div class="progress"></div>
     <div class="label">Module 02 · Kit of Parts<br>Axonometric</div>
+    <div class="controls">
+      <span class="hint">Drag to rotate</span>
+      <button data-explode>Explode parts</button>
+      <button data-reset>Reset</button>
+    </div>
     <div class="caption"><div class="num"></div><h2></h2><p></p></div>
   </div>
 </section>
@@ -156,6 +229,12 @@
     <canvas class="gl" aria-label="Rotating axonometric model of the café"></canvas>
     <div class="progress"></div>
     <div class="label">Module 03 · Social Space Café<br>Axonometric</div>
+    <div class="controls">
+      <span class="hint">Drag to rotate</span>
+      <label class="sun"><span>☀︎</span><input type="range" min="0" max="100" value="30" data-sun aria-label="Time of day"><b data-time>10:30 am</b></label>
+      <button data-explode>Explode parts</button>
+      <button data-reset>Reset</button>
+    </div>
     <div class="caption"><div class="num"></div><h2></h2><p></p></div>
   </div>
 </section>
@@ -183,6 +262,36 @@
   </div>
 </section>
 
+
+<!-- ===== LOOK CLOSER: tap the dots for notes ===== -->
+<section class="notes" id="notes">
+  <div class="cmp-head">
+    <div class="num">LOOK CLOSER</div>
+    <h2>Design <em>decisions</em></h2>
+    <p>Tap a dot to see why.</p>
+  </div>
+  <div class="note-grid">
+    <figure class="noted">
+      <div class="noted-img">
+        <img src="img/note-wall.jpg" alt="Module 2 kit-of-parts wall">
+        <button class="dot" style="left:40%;top:15%" data-note="Boxes open and close spaces within the wall, framing small rooms.">1</button>
+        <button class="dot" style="left:84%;top:55%" data-note="The L-shaped frame holds everything together and turns the corner.">2</button>
+        <button class="dot" style="left:50%;top:71%" data-note="Corrugated flutes are left exposed, so the material itself becomes texture.">3</button>
+        <button class="dot" style="left:95%;top:75%" data-note="Dowels push past the edge of the wall and extend it into space.">4</button>
+      </div>
+      <figcaption>Module 02 · Kit-of-parts wall</figcaption>
+    </figure>
+    <figure class="noted">
+      <div class="noted-img">
+        <img src="img/note-cafe.jpg" alt="Inside the café model with slat shadows">
+        <button class="dot" style="left:30%;top:30%" data-note="The roof slats throw stripes of light down the back wall.">1</button>
+        <button class="dot" style="left:45%;top:80%" data-note="The stripes move across the floor as the sun moves through the day.">2</button>
+        <button class="dot" style="left:91%;top:50%" data-note="A wood frame outlines the main gathering space.">3</button>
+      </div>
+      <figcaption>Module 03 · Inside the café</figcaption>
+    </figure>
+  </div>
+</section>
 
 <section class="open" id="portfolio">
   <a class="cover" id="cover" href="portfolio.html" aria-label="Open the portfolio"></a>
@@ -275,18 +384,47 @@ function boxTris([x0,y0,z0,x1,y1,z1]){
   q.forEach(f=>{ t.push([v[f[0]],v[f[1]],v[f[2]]],[v[f[0]],v[f[2]],v[f[3]]]); }); return t;
 }
 
-const VS=`attribute vec3 pos; attribute vec3 nrm; uniform mat4 vp; uniform float grow; varying vec3 vN;
-void main(){ vN=nrm; vec3 p=pos; p.y+=(1.0-grow)*4.0; gl_Position=vp*vec4(p,1.0); }`;
-const FS_FACE=`precision mediump float; varying vec3 vN; uniform vec3 light; uniform float alpha;
-void main(){ float d=max(dot(normalize(vN),light),0.0); float top=max(vN.y,0.0);
-  vec3 ivory=vec3(0.980,0.976,0.949); vec3 sage=vec3(0.812,0.820,0.800);
-  gl_FragColor=vec4(mix(sage,ivory,clamp(0.35+0.65*d+0.2*top,0.0,1.0)),alpha); }`;
+/* ---------- shaders ---------- */
+const VS=`attribute vec3 pos; attribute vec3 nrm;
+uniform mat4 vp; uniform mat4 lightVP; uniform float grow; uniform vec3 offset;
+varying vec3 vN; varying vec4 vL;
+void main(){ vN=nrm; vec3 p=pos+offset; p.y+=(1.0-grow)*4.0;
+  vL=lightVP*vec4(p,1.0); gl_Position=vp*vec4(p,1.0); }`;
+const FS_FACE=`precision mediump float;
+varying vec3 vN; varying vec4 vL;
+uniform vec3 light; uniform float alpha; uniform sampler2D shadowMap; uniform float useShadow;
+float unpack(vec4 c){ return dot(c, vec4(1.0, 1.0/255.0, 1.0/65025.0, 1.0/16581375.0)); }
+void main(){
+  vec3 n=normalize(vN); float d=max(dot(n,light),0.0);
+  vec3 sc=vL.xyz/vL.w*0.5+0.5; float lit=1.0;
+  if(useShadow>0.5 && sc.x>0.0 && sc.x<1.0 && sc.y>0.0 && sc.y<1.0){
+    float s=0.0; float bias=0.0015+0.004*(1.0-d);
+    for(int x=-1;x<=1;x++) for(int y=-1;y<=1;y++){
+      float z=unpack(texture2D(shadowMap, sc.xy+vec2(float(x),float(y))/2048.0));
+      s+= sc.z-bias>z ? 0.0 : 1.0; }
+    lit=s/9.0;
+  }
+  float k=clamp(0.30+0.70*d*lit+0.12*max(n.y,0.0),0.0,1.0);
+  vec3 ivory=vec3(0.980,0.976,0.949); vec3 sage=vec3(0.812,0.820,0.800); vec3 shade=vec3(0.72,0.70,0.70);
+  vec3 c = k>0.5 ? mix(sage,ivory,(k-0.5)*2.0) : mix(shade,sage,k*2.0);
+  gl_FragColor=vec4(c,alpha);
+}`;
+const FS_DEPTH=`precision highp float; varying vec4 vL;
+vec4 pack(float v){ vec4 e=fract(v*vec4(1.0,255.0,65025.0,16581375.0)); e-=e.yzww*vec4(1.0/255.0,1.0/255.0,1.0/255.0,0.0); return e; }
+void main(){ gl_FragColor=pack(gl_FragCoord.z); }`;
+const VS_DEPTH=`attribute vec3 pos; uniform mat4 lightVP; uniform float grow; uniform vec3 offset; varying vec4 vL;
+void main(){ vec3 p=pos+offset; p.y+=(1.0-grow)*4.0; vL=lightVP*vec4(p,1.0); gl_Position=vL; }`;
 const FS_LINE=`precision mediump float; uniform float alpha; void main(){ gl_FragColor=vec4(0.42,0.37,0.38,0.9*alpha); }`;
 
-/* ---------------- one viewer per model section ---------------- */
+/* sun position from a 0–1 "time of day" value: morning in the east, evening in the west */
+function sunDir(t){ const az=Math.PI*(0.15+0.7*t), el=0.25+0.85*Math.sin(Math.PI*t);
+  return norm([Math.cos(az)*Math.cos(el), Math.sin(el), -Math.sin(az)*Math.cos(el)]); }
+
+/* ---------- one viewer per model section ---------- */
 function Viewer(section){
   const canvas=section.querySelector(".gl"), file=section.dataset.model, mode=section.dataset.mode||"height";
-  const startAngle=+(section.dataset.start||35), size=+(section.dataset.size||MODEL_SIZE), captions=CAPTIONS[file]||[{from:0,title:"",text:""}];
+  const startAngle=+(section.dataset.start||35), size=+(section.dataset.size||MODEL_SIZE);
+  const captions=CAPTIONS[file]||[{from:0,title:"",text:""}];
   const cap=section.querySelector(".caption"), dots=section.querySelector(".progress");
   captions.forEach(()=>dots.appendChild(document.createElement("i")));
   const gl=canvas.getContext("webgl",{antialias:true,alpha:true});
@@ -294,10 +432,26 @@ function Viewer(section){
 
   const prog=(vs,fs)=>{ const mk=(t,s)=>{const x=gl.createShader(t); gl.shaderSource(x,s); gl.compileShader(x); return x;};
     const p=gl.createProgram(); gl.attachShader(p,mk(gl.VERTEX_SHADER,vs)); gl.attachShader(p,mk(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(p); return p; };
-  const faceProg=prog(VS,FS_FACE), lineProg=prog(VS,FS_LINE);
+  const faceProg=prog(VS,FS_FACE), lineProg=prog(VS,FS_LINE), depthProg=prog(VS_DEPTH,FS_DEPTH);
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
 
-  let parts=[], target3=[0,0,0], shownCap=-1, target=0, shown=0;
+  // shadow map
+  const SM=2048, smTex=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,smTex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,SM,SM,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST));
+  [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
+  const smFB=gl.createFramebuffer(), smRB=gl.createRenderbuffer();
+  gl.bindRenderbuffer(gl.RENDERBUFFER,smRB); gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,SM,SM);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,smFB);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,smTex,0);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,smRB);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+
+  let parts=[], target3=[0,0,0], radius=8, shownCap=-1, target=0, shown=0;
+  // interaction state
+  let userAz=0, userEl=0, dragging=false, lastX=0, lastY=0, interacted=false;
+  let explode=0, explodeTarget=0, sun=0.35;
+
   function upload(tris,lines){
     const data=[]; tris.forEach(t=>{ const n=norm(cross(sub(t[1],t[0]),sub(t[2],t[0]))); t.forEach(p=>data.push(...p,...n)); });
     const tb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,tb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
@@ -314,22 +468,45 @@ function Viewer(section){
     bodies=bodies.map(b=>b.map(t=>t.map(p=>[(p[0]-cx)*s,(p[1]-mn[1])*s,(p[2]-cz)*s])));
     const H=(mx[1]-mn[1])*s; target3=[0,H*0.45,0];
     const w=(mx[0]-mn[0])*s/2+0.8, d=(mx[2]-mn[2])*s/2+0.8;
+    radius=Math.hypot(w,d,H)*0.75+1;
     const info=bodies.map(b=>{ const pts=b.flat(), lo=[0,1,2].map(i=>Math.min(...pts.map(p=>p[i]))), hi=[0,1,2].map(i=>Math.max(...pts.map(p=>p[i])));
-      const size=sub(hi,lo).sort((a,b)=>a-b); return {b, low:lo[1], high:hi[1], vol:size[0]*size[1]*size[2], thin:size[1]<0.45}; });
+      const dims=sub(hi,lo).sort((a,b)=>a-b);
+      return {b, low:lo[1], high:hi[1], vol:dims[0]*dims[1]*dims[2], thin:dims[1]<0.45, c:[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2,(lo[2]+hi[2])/2]}; });
     if(mode==="order") info.sort((p,q)=>(p.thin-q.thin)||(q.vol-p.vol));
     else info.sort((p,q)=>p.low-q.low||p.high-q.high);
-    const list=[{b:boxTris([-w,-0.35,-d,w,0,d]),low:-1,plate:true}].concat(info);
+    const list=[{b:boxTris([-w,-0.35,-d,w,0,d]),low:-1,plate:true,c:[0,0,0]}].concat(info);
     const firstThin=list.findIndex(o=>o.thin);
     parts=list.map((o,i)=>{
-      // which caption this part belongs to
       let c=0;
       captions.forEach((k,ci)=>{
-        if(mode==="order"){ const at = k.from==="thin" ? (firstThin<0?1e9:firstThin) : k.from+1; if(i>=at) c=ci; }
+        if(mode==="order"){ const at=k.from==="thin"?(firstThin<0?1e9:firstThin):k.from+1; if(i>=at) c=ci; }
         else if(Math.max(0,o.low)/H>=k.from) c=ci;
       });
-      return {...upload(o.b,featureEdges(o.b)), cap:o.plate?0:c};
+      // explode direction: outward from the centre and upward with height
+      const dir=o.plate?[0,0,0]:[o.c[0]*0.55, 0.35+o.c[1]/H*1.6, o.c[2]*0.55];
+      return {...upload(o.b,featureEdges(o.b)), cap:o.plate?0:c, dir};
     });
   })();
+
+  /* ----- drag to rotate (horizontal drags keep page scrolling on phones) ----- */
+  canvas.style.touchAction="pan-y"; canvas.style.cursor="grab";
+  canvas.addEventListener("pointerdown",e=>{ dragging=true; lastX=e.clientX; lastY=e.clientY; canvas.setPointerCapture(e.pointerId); canvas.style.cursor="grabbing"; });
+  canvas.addEventListener("pointermove",e=>{ if(!dragging) return;
+    userAz+= (e.clientX-lastX)*0.45; if(e.pointerType==="mouse") userEl=Math.max(-20,Math.min(35,userEl-(e.clientY-lastY)*0.25));
+    lastX=e.clientX; lastY=e.clientY; interacted=true; hint&&hint.classList.add("gone"); });
+  const end=()=>{ dragging=false; canvas.style.cursor="grab"; };
+  canvas.addEventListener("pointerup",end); canvas.addEventListener("pointercancel",end);
+
+  /* ----- controls: explode, reset, sun ----- */
+  const ui=section.querySelector(".controls"), hint=section.querySelector(".hint");
+  if(ui){
+    const ex=ui.querySelector("[data-explode]"), rs=ui.querySelector("[data-reset]"), sl=ui.querySelector("[data-sun]"), tl=ui.querySelector("[data-time]");
+    ex&&ex.addEventListener("click",()=>{ explodeTarget=explodeTarget?0:1; interacted=true; ex.classList.toggle("on",!!explodeTarget); ex.textContent=explodeTarget?"Put back together":"Explode parts"; });
+    rs&&rs.addEventListener("click",()=>{ userAz=0; userEl=0; explodeTarget=0; if(ex){ex.classList.remove("on"); ex.textContent="Explode parts";} });
+    const setTime=(user)=>{ sun=+sl.value/100; const mins=Math.round((7*60+12*60*sun)/15)*15, h=Math.floor(mins/60), m=mins%60;
+      tl.textContent=((h+11)%12+1)+":"+String(m).padStart(2,"0")+(h<12?" am":" pm"); if(user) interacted=true; };
+    if(sl){ sl.addEventListener("input",()=>setTime(true)); setTime(false); }
+  }
 
   function setCaption(i){
     if(i===shownCap) return; shownCap=i; cap.classList.add("out");
@@ -337,38 +514,58 @@ function Viewer(section){
       cap.querySelector("h2").textContent=captions[i].title; cap.querySelector("p").textContent=captions[i].text; cap.classList.remove("out"); },220);
     [...dots.children].forEach((d,k)=>d.classList.toggle("on",k<=i));
   }
-  function bind(p,sb,lines){
+  function attr(p,sb,lines){
     gl.bindBuffer(gl.ARRAY_BUFFER,lines?sb.lb:sb.tb);
     const a=gl.getAttribLocation(p,"pos"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a,3,gl.FLOAT,false,lines?12:24,0);
     const b=gl.getAttribLocation(p,"nrm"); if(b>=0){ if(lines) gl.disableVertexAttribArray(b); else { gl.enableVertexAttribArray(b); gl.vertexAttribPointer(b,3,gl.FLOAT,false,24,12); } }
+    else gl.disableVertexAttribArray(1);
   }
+  const U=(p,n)=>gl.getUniformLocation(p,n);
+
   function draw(progress){
     const dpr=Math.min(window.devicePixelRatio||1,2), cw=canvas.clientWidth, ch=canvas.clientHeight;
     if(canvas.width!==Math.round(cw*dpr)||canvas.height!==Math.round(ch*dpr)){ canvas.width=Math.round(cw*dpr); canvas.height=Math.round(ch*dpr); }
-    gl.viewport(0,0,canvas.width,canvas.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    if(!parts.length){ setCaption(0); return; }
-    const az=(startAngle+SPIN*progress)*Math.PI/180, el=ELEVATION*Math.PI/180;
+    if(!parts.length){ gl.viewport(0,0,canvas.width,canvas.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); setCaption(0); return; }
+    explode+=(explodeTarget-explode)*0.08;
+
+    const az=(startAngle+SPIN*progress+userAz)*Math.PI/180, el=(ELEVATION+userEl)*Math.PI/180;
     const eye=[target3[0]+Math.cos(el)*Math.cos(az)*40, target3[1]+Math.sin(el)*40, target3[2]+Math.cos(el)*Math.sin(az)*40];
     const aspect=canvas.width/canvas.height; let halfW=8.6, halfH=halfW/aspect; if(halfH<6.6){ halfH=6.6; halfW=halfH*aspect; }
+    const zoom=1+explode*0.35; halfW*=zoom; halfH*=zoom;
     const shiftX=aspect>1.2?-halfW*0.12:0;
     const vp=mul(ortho(-halfW+shiftX,halfW+shiftX,-halfH,halfH,0.1,100),lookAt(eye,target3,[0,1,0]));
-    const light=norm([Math.cos(az+0.75)*0.8,0.9,Math.sin(az+0.75)*0.8]);
-    const n=parts.length, span=0.72/n; let c=0;
-    for(let i=0;i<n;i++){
-      const g=ease((progress-i*span)/(span*2.5)); if(g<=0) continue;
-      c=Math.max(c,parts[i].cap);
-      const sb=parts[i], al=Math.min(1,g*1.6);
+    const L=sunDir(sun);
+    const lc=[0,target3[1]*0.6,0], R=radius*(1+explode*0.6);
+    const lightVP=mul(ortho(-R,R,-R,R,0.1,80),lookAt([lc[0]+L[0]*40,lc[1]+L[1]*40,lc[2]+L[2]*40],lc,Math.abs(L[1])>0.98?[0,0,1]:[0,1,0]));
+
+    const n=parts.length, span=0.72/n;
+    const vis=parts.map((sb,i)=>({sb, g: interacted?1:ease((progress-i*span)/(span*2.5)),
+      off:[sb.dir[0]*explode*1.4, sb.dir[1]*explode*2.2, sb.dir[2]*explode*1.4]})).filter(o=>o.g>0);
+
+    // 1) shadow pass from the sun
+    gl.bindFramebuffer(gl.FRAMEBUFFER,smFB); gl.viewport(0,0,SM,SM);
+    gl.clearColor(1,1,1,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND);
+    gl.useProgram(depthProg); gl.uniformMatrix4fv(U(depthProg,"lightVP"),false,lightVP);
+    vis.forEach(o=>{ gl.uniform1f(U(depthProg,"grow"),o.g); gl.uniform3fv(U(depthProg,"offset"),o.off); attr(depthProg,o.sb,false); gl.drawArrays(gl.TRIANGLES,0,o.sb.tn); });
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.enable(gl.BLEND);
+
+    // 2) the model
+    gl.viewport(0,0,canvas.width,canvas.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    let c=0;
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,smTex);
+    vis.forEach(o=>{
+      c=Math.max(c,o.sb.cap); const al=Math.min(1,o.g*1.6);
       gl.useProgram(faceProg);
-      gl.uniformMatrix4fv(gl.getUniformLocation(faceProg,"vp"),false,vp);
-      gl.uniform1f(gl.getUniformLocation(faceProg,"grow"),g); gl.uniform1f(gl.getUniformLocation(faceProg,"alpha"),al);
-      gl.uniform3fv(gl.getUniformLocation(faceProg,"light"),light);
-      bind(faceProg,sb,false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5,1.5);
-      gl.drawArrays(gl.TRIANGLES,0,sb.tn); gl.disable(gl.POLYGON_OFFSET_FILL);
+      gl.uniformMatrix4fv(U(faceProg,"vp"),false,vp); gl.uniformMatrix4fv(U(faceProg,"lightVP"),false,lightVP);
+      gl.uniform1f(U(faceProg,"grow"),o.g); gl.uniform1f(U(faceProg,"alpha"),al); gl.uniform3fv(U(faceProg,"offset"),o.off);
+      gl.uniform3fv(U(faceProg,"light"),L); gl.uniform1i(U(faceProg,"shadowMap"),0); gl.uniform1f(U(faceProg,"useShadow"),o.g>0.98?1:0);
+      attr(faceProg,o.sb,false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5,1.5);
+      gl.drawArrays(gl.TRIANGLES,0,o.sb.tn); gl.disable(gl.POLYGON_OFFSET_FILL);
       gl.useProgram(lineProg);
-      gl.uniformMatrix4fv(gl.getUniformLocation(lineProg,"vp"),false,vp);
-      gl.uniform1f(gl.getUniformLocation(lineProg,"grow"),g); gl.uniform1f(gl.getUniformLocation(lineProg,"alpha"),al);
-      bind(lineProg,sb,true); gl.drawArrays(gl.LINES,0,sb.ln);
-    }
+      gl.uniformMatrix4fv(U(lineProg,"vp"),false,vp); gl.uniformMatrix4fv(U(lineProg,"lightVP"),false,lightVP);
+      gl.uniform1f(U(lineProg,"grow"),o.g); gl.uniform1f(U(lineProg,"alpha"),al); gl.uniform3fv(U(lineProg,"offset"),o.off);
+      attr(lineProg,o.sb,true); gl.drawArrays(gl.LINES,0,o.sb.ln);
+    });
     setCaption(c);
   }
   return {
@@ -378,7 +575,6 @@ function Viewer(section){
     visible:true
   };
 }
-
 const viewers=[...document.querySelectorAll("section.model")].map(Viewer).filter(Boolean);
 const readAll=()=>viewers.forEach(v=>v.read());
 window.addEventListener("scroll",readAll,{passive:true}); window.addEventListener("resize",readAll);
@@ -430,6 +626,41 @@ readAll(); (function loop(){ viewers.forEach(v=>v.tick()); requestAnimationFrame
     bar.style.width=(p*100)+"%";
   }
   addEventListener("scroll",update,{passive:true}); update();
+})();
+
+/* ===== drawing → model compare ===== */
+(function(){
+  const PAIRS=[
+    {a:"img/cmp-1a.jpg", b:"img/cmp-1b.jpg", cap:"Observation sketches of a pump bottle, and the wire composition rebuilt from its layers."},
+    {a:"img/cmp-2a.jpg", b:"img/cmp-2b.jpg", cap:"Quick gesture drawings, and the folded strips and arch they became."},
+    {a:"img/cmp-3a.jpg", b:"img/cmp-3b.jpg", cap:"The café’s axonometric drawing, and the finished model."},
+  ];
+  const box=document.getElementById("cmp"); if(!box) return;
+  const ia=box.querySelector(".cmp-a"), ib=box.querySelector(".cmp-b"), range=box.querySelector("input"), cap=document.getElementById("cmpCap");
+  range.addEventListener("input",()=>box.style.setProperty("--x",range.value+"%"));
+  document.querySelectorAll(".cmp-tabs button").forEach(btn=>btn.addEventListener("click",()=>{
+    document.querySelectorAll(".cmp-tabs button").forEach(b=>b.classList.toggle("on",b===btn));
+    const p=PAIRS[+btn.dataset.i]; ia.src=p.a; ib.src=p.b; cap.textContent=p.cap;
+    range.value=50; box.style.setProperty("--x","50%");
+  }));
+})();
+
+/* ===== look closer: tap a dot to open its note ===== */
+(function(){
+  let pop=null, openDot=null;
+  const close=()=>{ pop&&pop.remove(); pop=null; openDot&&openDot.classList.remove("open"); openDot=null; };
+  document.querySelectorAll(".noted .dot").forEach(dot=>dot.addEventListener("click",e=>{
+    e.stopPropagation();
+    if(openDot===dot){ close(); return; }
+    close(); openDot=dot; dot.classList.add("open");
+    const wrap=dot.parentElement; pop=document.createElement("div"); pop.className="note-pop"; pop.textContent=dot.dataset.note;
+    wrap.appendChild(pop);
+    const x=parseFloat(dot.style.left)/100*wrap.clientWidth, y=parseFloat(dot.style.top)/100*wrap.clientHeight;
+    const pw=pop.offsetWidth, ph=pop.offsetHeight;
+    pop.style.left=Math.max(8,Math.min(wrap.clientWidth-pw-8, x-pw/2))+"px";
+    pop.style.top=(y-ph-24<8 ? y+24 : y-ph-24)+"px";
+  }));
+  document.addEventListener("click",close);
 })();
 
 /* cover image for the portfolio link */
