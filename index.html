@@ -34,7 +34,7 @@
   @keyframes cue{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
 
   /* 3D scroll section */
-  .model{position:relative;height:520vh}
+  .model{position:relative;height:380vh}
   .sticky{position:sticky;top:0;height:100vh;overflow:hidden}
   .gl{position:absolute;inset:0;width:100%;height:100%;display:block}
   .caption{position:absolute;left:32px;bottom:9vh;max-width:330px;pointer-events:none}
@@ -63,6 +63,28 @@
          transition:transform .6s cubic-bezier(.3,.1,.2,1),box-shadow .6s}
   .cover:hover{transform:perspective(1200px) rotateY(-4deg) rotateX(1deg) translateY(-6px);box-shadow:0 40px 70px -28px rgba(0,0,0,.5)}
 
+  /* ----- scroll polish ----- */
+  .scrollbar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--mauve);z-index:20}
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:end;gap:4vw;position:relative}
+  .hero .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+  .hero-stack{position:relative;height:72vh;align-self:center}
+  .hero-stack img{position:absolute;object-fit:cover;box-shadow:0 30px 60px -30px rgba(62,55,57,.5);will-change:transform;background:var(--mist)}
+  .hero-stack .p1{width:46%;aspect-ratio:4/3;left:0;top:6%}
+  .hero-stack .p2{width:44%;aspect-ratio:4/5;right:4%;top:0}
+  .hero-stack .p3{width:62%;aspect-ratio:3/2;left:16%;bottom:0}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .chapter{min-height:70vh;display:flex;align-items:center;justify-content:center;padding:12vh 32px}
+  .chapter .words{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4.6vw,62px);line-height:1.15;max-width:980px;text-align:center}
+  .chapter .words em{font-style:italic;color:var(--mauve)}
+  .chapter .w{opacity:.14;transition:opacity .35s ease}
+  .chapter .w.on{opacity:1}
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;align-items:start;padding-top:96px}
+    .hero-stack{height:48vh;order:-1}
+    .chapter{min-height:55vh;padding:10vh 20px}
+  }
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none} .chapter .w{opacity:1} .hero-stack img{transform:none!important} }
   /* ----- 3D controls ----- */
   .controls{position:absolute;top:78px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
             font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);z-index:2;width:max-content;max-width:92vw}
@@ -110,7 +132,7 @@
             padding:12px 14px;box-shadow:0 14px 34px -12px rgba(62,55,57,.45);border-left:2px solid var(--mauve)}
   @media (max-width:760px){ .note-grid{grid-template-columns:1fr;gap:56px} .compare,.notes{padding:12vh 20px} }
   /* ----- the thread ----- */
-  .thread{position:relative;height:420vh}
+  .thread{position:relative;height:320vh}
   .thread .sticky{display:flex;flex-direction:column;justify-content:center}
   .thread-head{padding:0 32px;margin-bottom:4vh}
   .thread-head .num,.iter-text .num{font-size:11px;letter-spacing:.14em;color:var(--muted)}
@@ -128,7 +150,7 @@
   .line circle.on{fill:var(--mauve)}
 
   /* ----- iterations ----- */
-  .iters{position:relative;height:400vh;background:var(--mist)}
+  .iters{position:relative;height:320vh;background:var(--mist)}
   .iters .sticky{display:flex;align-items:center;gap:5vw;padding:0 32px}
   .iter-stage{position:relative;flex:1.4;aspect-ratio:4/3;max-height:78vh;background:#fff;box-shadow:0 30px 60px -34px rgba(62,55,57,.5)}
   .iter-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
@@ -165,10 +187,20 @@
 </header>
 
 <section class="hero">
-  <h1>Seeing,<br><em>making,</em><br>building.</h1>
-  <p>First-year architecture studio work: drawing from observation, a kit-of-parts wall, and a small cafe about light and gathering.</p>
-  <div class="cue">Scroll</div>
+  <div class="hero-text">
+    <div class="eyebrow reveal">Alayna Lee · First-year architecture</div>
+    <h1 class="reveal">Seeing,<br><em>making,</em><br>building.</h1>
+    <p class="reveal">This is my first year of architecture school. I learned to really look at things, then build with them, then design a space for people. Scroll through how it all connects.</p>
+    <div class="cue">Scroll</div>
+  </div>
+  <div class="hero-stack" aria-hidden="true">
+    <img src="img/thread-1-observe.jpg" class="p1" alt="">
+    <img src="img/thread-3-assemble.jpg" class="p2" alt="">
+    <img src="img/thread-5-build.jpg" class="p3" alt="">
+  </div>
 </section>
+
+<div class="chapter"><p class="words">It started with drawing one ordinary object until I actually <em>saw</em> it.</p></div>
 
 <!-- ===== THE THREAD: how the three modules connect ===== -->
 <section class="thread" id="thread">
@@ -179,11 +211,11 @@
     </div>
     <div class="track" id="track">
       <svg class="line" id="threadLine" preserveAspectRatio="none"><path id="threadPath"/></svg>
-      <figure class="step"><img src="img/thread-1-observe.jpg" alt="Observation sketches of a pump bottle"><figcaption><span>01 · Observe</span>I started by drawing an ordinary object until I really saw it.</figcaption></figure>
-      <figure class="step"><img src="img/thread-2-layer.jpg" alt="Wire composition built from the bottle's layers"><figcaption><span>02 · Layer</span>Then I broke it into foreground, middle and background, and rebuilt it in wire.</figcaption></figure>
-      <figure class="step"><img src="img/thread-3-assemble.jpg" alt="Module 2 kit-of-parts wall"><figcaption><span>03 · Assemble</span>A limited kit of parts taught me how pieces make space.</figcaption></figure>
-      <figure class="step"><img src="img/thread-4-inhabit.jpg" alt="Scale figure inside the Module 2 wall"><figcaption><span>04 · Inhabit</span>Placing figures inside the wall showed me where people would gather.</figcaption></figure>
-      <figure class="step"><img src="img/thread-5-build.jpg" alt="Final café model from above"><figcaption><span>05 · Build</span>The wall’s L became a café about light and gathering.</figcaption></figure>
+      <figure class="step"><img src="img/thread-1-observe.jpg" alt="Observation sketches of a pump bottle"><figcaption><span>01 · Observe</span>Module 1 started with drawing a bottle, over and over, until I really saw it.</figcaption></figure>
+      <figure class="step"><img src="img/thread-2-layer.jpg" alt="Wire composition built from the bottle's layers"><figcaption><span>02 · Layer</span>Then I split it into front, middle and back, and rebuilt it in wire.</figcaption></figure>
+      <figure class="step"><img src="img/thread-3-assemble.jpg" alt="Module 2 kit-of-parts wall"><figcaption><span>03 · Assemble</span>In Module 2, I built a whole wall out of a small kit of parts.</figcaption></figure>
+      <figure class="step"><img src="img/thread-4-inhabit.jpg" alt="Scale figure inside the Module 2 wall"><figcaption><span>04 · Inhabit</span>I put tiny figures inside the wall to see where people would actually want to be.</figcaption></figure>
+      <figure class="step"><img src="img/thread-5-build.jpg" alt="Final café model from above"><figcaption><span>05 · Build</span>That L shape turned into my café, a place for gathering and feeling comfortable.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -193,7 +225,7 @@
   <div class="cmp-head">
     <div class="num">DRAWING → MODEL</div>
     <h2>From <em>line</em> to <em>form</em></h2>
-    <p>Drag the divider to compare a drawing with the model it became.</p>
+    <p>Drag the line to see a drawing turn into the model it became.</p>
   </div>
   <div class="cmp-tabs" role="tablist">
     <button class="on" data-i="0">Bottle → wire</button>
@@ -210,6 +242,8 @@
   <p class="cmp-cap" id="cmpCap">Observation sketches of a pump bottle, and the wire composition rebuilt from its layers.</p>
 </section>
 
+<div class="chapter"><p class="words">With a kit of parts, every piece had to <em>do something</em>.</p></div>
+
 <section class="model" id="model" data-model="module2.stl" data-mode="order" data-start="215" data-size="8.2">
   <div class="sticky">
     <canvas class="gl" aria-label="Rotating axonometric model of the Module 2 kit-of-parts wall"></canvas>
@@ -223,6 +257,8 @@
     <div class="caption"><div class="num"></div><h2></h2><p></p></div>
   </div>
 </section>
+
+<div class="chapter"><p class="words">Then I took the wall’s L and turned it into a place for <em>people</em>.</p></div>
 
 <section class="model" id="cafe" data-model="model.stl" data-mode="height" data-start="35">
   <div class="sticky">
@@ -252,10 +288,10 @@
       <div class="num">ITERATIONS</div>
       <h2>How the café <em>grew</em></h2>
       <ol id="iterList">
-        <li class="on"><b>01 · Two folded walls</b><p>I started from the L of my Module 2 wall.</p></li>
-        <li><b>02 · A framed room</b><p>A room lifts above the entry so people can look out.</p></li>
-        <li><b>03 · The roof reaches</b><p>One plane ties the room to the back wall and shelters the space below.</p></li>
-        <li><b>04 · Light through slats</b><p>Slats turn daylight into stripes across the floor.</p></li>
+        <li class="on"><b>01 · Two folded walls</b><p>I started with the L from my Module 2 wall.</p></li>
+        <li><b>02 · A framed room</b><p>I lifted a room up top but kept it light, so it wouldn’t take over the main space.</p></li>
+        <li><b>03 · The roof reaches</b><p>The roof stretched out to meet the back wall and cover where people gather.</p></li>
+        <li><b>04 · Light through slats</b><p>Last came the slats, so the light comes in as stripes.</p></li>
       </ol>
       <div class="ibar"><i id="iterBar"></i></div>
     </div>
@@ -268,16 +304,16 @@
   <div class="cmp-head">
     <div class="num">LOOK CLOSER</div>
     <h2>Design <em>decisions</em></h2>
-    <p>Tap a dot to see why.</p>
+    <p>Tap a dot to see why I made that choice.</p>
   </div>
   <div class="note-grid">
     <figure class="noted">
       <div class="noted-img">
         <img src="img/note-wall.jpg" alt="Module 2 kit-of-parts wall">
-        <button class="dot" style="left:40%;top:15%" data-note="Boxes open and close spaces within the wall, framing small rooms.">1</button>
-        <button class="dot" style="left:84%;top:55%" data-note="The L-shaped frame holds everything together and turns the corner.">2</button>
-        <button class="dot" style="left:50%;top:71%" data-note="Corrugated flutes are left exposed, so the material itself becomes texture.">3</button>
-        <button class="dot" style="left:95%;top:75%" data-note="Dowels push past the edge of the wall and extend it into space.">4</button>
+        <button class="dot" style="left:40%;top:15%" data-note="These boxes make little rooms inside the wall.">1</button>
+        <button class="dot" style="left:84%;top:55%" data-note="The L holds everything together and turns the corner.">2</button>
+        <button class="dot" style="left:50%;top:71%" data-note="I left the cardboard flutes showing so the material becomes the texture.">3</button>
+        <button class="dot" style="left:95%;top:75%" data-note="The dowels stick out past the edge so the wall reaches into the space around it.">4</button>
       </div>
       <figcaption>Module 02 · Kit-of-parts wall</figcaption>
     </figure>
@@ -285,8 +321,8 @@
       <div class="noted-img">
         <img src="img/note-cafe.jpg" alt="Inside the café model with slat shadows">
         <button class="dot" style="left:30%;top:30%" data-note="The roof slats throw stripes of light down the back wall.">1</button>
-        <button class="dot" style="left:45%;top:80%" data-note="The stripes move across the floor as the sun moves through the day.">2</button>
-        <button class="dot" style="left:91%;top:50%" data-note="A wood frame outlines the main gathering space.">3</button>
+        <button class="dot" style="left:45%;top:80%" data-note="The stripes shift across the floor as the sun moves.">2</button>
+        <button class="dot" style="left:91%;top:50%" data-note="The wood frame outlines the main space where people gather.">3</button>
       </div>
       <figcaption>Module 03 · Inside the café</figcaption>
     </figure>
@@ -298,7 +334,7 @@
   <div class="text">
     <div class="num">PORTFOLIO</div>
     <h2>Open the <em>book</em></h2>
-    <p>Three modules of first-year studio work, from observation drawings to the finished café. Flip through it page by page.</p>
+    <p>Want the full story? Flip through my whole first-year portfolio, from the first sketches to the finished café.</p>
     <a class="btn" href="portfolio.html">Open portfolio →</a>
   </div>
 </section>
@@ -318,16 +354,16 @@ const CAPTIONS = {
   /* Module 2 wall: "from" = which part starts the caption
      (0 = first part, 1 = second part, "thin" = first dowel) */
   "module2.stl": [
-    { from:0,      title:"The L-shaped wall", text:"A wall assembled from a limited kit of parts, organized around an L-shaped frame." },
-    { from:1,      title:"Planes and boxes",  text:"Flat planes and boxes are added to the wall, opening and closing spaces within it." },
-    { from:"thin", title:"Dowels",            text:"Wood dowels push past the wall and extend it into space." },
+    { from:0,      title:"The L",            text:"Everything starts from one L-shaped wall made from my kit of parts." },
+    { from:1,      title:"Planes and boxes", text:"I added planes and boxes to open some spaces up and close others in." },
+    { from:"thin", title:"Dowels",           text:"The dowels push past the edge so the wall keeps going into the space around it." },
   ],
   /* Café: "from" = height in the model (0 = ground, 1 = top) */
   "model.stl": [
-    { from:0.00, title:"Ground",      text:"The base block, the entry stair and the planter set the café on its site." },
-    { from:0.30, title:"Framed room", text:"An upper room cantilevers past the block. Its open frame looks out over the entry." },
-    { from:0.78, title:"Roof plane",  text:"One roof plane ties the framed room to the back wall, sheltering the main space." },
-    { from:0.81, title:"Light slats", text:"Slats on the roof filter daylight into moving stripes across the floor." },
+    { from:0.00, title:"Ground",      text:"Layered terrain pulls you toward the entrance." },
+    { from:0.30, title:"Framed room", text:"A second level sits up top without taking away from the main space." },
+    { from:0.78, title:"Roof plane",  text:"One roof stretches over the space where everyone gathers." },
+    { from:0.81, title:"Light slats", text:"Slats let the light in as stripes that move across the floor all day." },
   ],
 };
 const Z_UP = true;          // Shapr3D exports with Z pointing up
@@ -661,6 +697,44 @@ readAll(); (function loop(){ viewers.forEach(v=>v.tick()); requestAnimationFrame
     pop.style.top=(y-ph-24<8 ? y+24 : y-ph-24)+"px";
   }));
   document.addEventListener("click",close);
+})();
+
+/* ===== scroll polish: progress bar, fade-ins, word-by-word lines, hero parallax ===== */
+(function(){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bar=document.createElement("div"); bar.className="scrollbar"; document.body.appendChild(bar);
+
+  // fade sections in as they arrive
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.15});
+  document.querySelectorAll(".cmp-head,.cmp-tabs,.cmp,.note-grid,.open .text,.thread-head").forEach(el=>el.classList.add("reveal"));
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+  // split chapter lines into words that light up as you scroll past
+  const chapters=[...document.querySelectorAll(".chapter .words")].map(p=>{
+    const walk=n=>{ [...n.childNodes].forEach(c=>{
+      if(c.nodeType===3){ const frag=document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)) frag.appendChild(document.createTextNode(t));
+          else { const sp=document.createElement("span"); sp.className="w"; sp.textContent=t; frag.appendChild(sp); } });
+        c.replaceWith(frag);
+      } else walk(c); }); };
+    walk(p); return {p, words:[...p.querySelectorAll(".w")]};
+  });
+
+  const stack=[...document.querySelectorAll(".hero-stack img")], speeds=[-0.12,-0.28,-0.06];
+  function update(){
+    const max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(scrollY/Math.max(1,max)*100)+"%";
+    if(!reduce) stack.forEach((im,i)=>im.style.transform=`translateY(${scrollY*speeds[i]}px)`);
+    chapters.forEach(({p,words})=>{
+      const r=p.getBoundingClientRect();
+      const t=Math.min(1,Math.max(0,(innerHeight*0.85-r.top)/(innerHeight*0.55)));
+      const n=reduce?words.length:Math.round(t*words.length);
+      words.forEach((w,i)=>w.classList.toggle("on",i<n));
+    });
+  }
+  addEventListener("scroll",update,{passive:true}); addEventListener("resize",update);
+  requestAnimationFrame(()=>document.querySelectorAll(".hero .reveal").forEach((el,i)=>setTimeout(()=>el.classList.add("in"),150+i*180)));
+  update();
 })();
 
 /* cover image for the portfolio link */
