@@ -63,6 +63,46 @@
          transition:transform .6s cubic-bezier(.3,.1,.2,1),box-shadow .6s}
   .cover:hover{transform:perspective(1200px) rotateY(-4deg) rotateX(1deg) translateY(-6px);box-shadow:0 40px 70px -28px rgba(0,0,0,.5)}
 
+  /* ----- the thread ----- */
+  .thread{position:relative;height:420vh}
+  .thread .sticky{display:flex;flex-direction:column;justify-content:center}
+  .thread-head{padding:0 32px;margin-bottom:4vh}
+  .thread-head .num,.iter-text .num{font-size:11px;letter-spacing:.14em;color:var(--muted)}
+  .thread-head h2,.iter-text h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,5vw,64px);line-height:1;margin-top:10px}
+  .thread-head h2 em,.iter-text h2 em{font-style:italic;color:var(--mauve)}
+  .track{position:relative;display:flex;gap:6vw;padding:0 32px 0 max(32px,30vw);will-change:transform;align-items:flex-start}
+  .step{flex:0 0 auto;width:min(300px,62vw);opacity:.25;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;position:relative;z-index:1}
+  .step.on{opacity:1;transform:none}
+  .step img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--mist);box-shadow:0 24px 50px -30px rgba(62,55,57,.5)}
+  .step figcaption{margin-top:24px;font-size:14px;line-height:1.65;color:var(--ink);max-width:280px}
+  .step figcaption span{display:block;font-family:var(--serif);font-size:24px;color:var(--mauve);margin-bottom:4px}
+  .line{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+  .line path{fill:none;stroke:var(--mauve);stroke-width:1.2;opacity:.7}
+  .line circle{fill:var(--ivory);stroke:var(--mauve);stroke-width:1.2;transition:fill .4s}
+  .line circle.on{fill:var(--mauve)}
+
+  /* ----- iterations ----- */
+  .iters{position:relative;height:400vh;background:var(--mist)}
+  .iters .sticky{display:flex;align-items:center;gap:5vw;padding:0 32px}
+  .iter-stage{position:relative;flex:1.4;aspect-ratio:4/3;max-height:78vh;background:#fff;box-shadow:0 30px 60px -34px rgba(62,55,57,.5)}
+  .iter-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+  .iter-stage img.on{opacity:1}
+  .iter-text{flex:1;max-width:380px}
+  .iter-text ol{list-style:none;margin-top:28px}
+  .iter-text li{padding:12px 0;border-top:1px solid var(--line);color:var(--taupe);transition:color .4s}
+  .iter-text li b{font-weight:400;font-size:15px;letter-spacing:.02em}
+  .iter-text li p{font-size:14px;line-height:1.6;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s ease,opacity .5s ease,margin .5s}
+  .iter-text li.on{color:var(--ink)}
+  .iter-text li.on p{max-height:80px;opacity:.85;margin-top:6px}
+  .ibar{height:1px;background:var(--line);margin-top:18px}
+  .ibar i{display:block;height:1px;width:0;background:var(--mauve)}
+  @media (max-width:760px){
+    .iters .sticky{flex-direction:column;justify-content:center;gap:24px;padding:64px 20px 0}
+    .iter-stage{flex:none;width:100%}
+    .iter-text li p{font-size:13px}
+    .thread-head{padding:0 20px}.track{padding-left:20px}
+  }
+
   footer{padding:30px 32px;font-size:11px;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between;background:var(--mist);border-top:1px solid var(--line)}
 
   @media (max-width:640px){
@@ -75,13 +115,31 @@
 
 <header class="bar">
   <b>Architecture Portfolio</b>
-  <nav><a href="#model">Model</a><a href="portfolio.html">Portfolio</a></nav>
+  <nav><a href="#thread">Process</a><a href="#model">Models</a><a href="portfolio.html">Portfolio</a></nav>
 </header>
 
 <section class="hero">
   <h1>Seeing,<br><em>making,</em><br>building.</h1>
   <p>First-year architecture studio work: drawing from observation, a kit-of-parts wall, and a small cafe about light and gathering.</p>
   <div class="cue">Scroll</div>
+</section>
+
+<!-- ===== THE THREAD: how the three modules connect ===== -->
+<section class="thread" id="thread">
+  <div class="sticky">
+    <div class="thread-head">
+      <div class="num">THE THREAD</div>
+      <h2>One idea, <em>carried through</em></h2>
+    </div>
+    <div class="track" id="track">
+      <svg class="line" id="threadLine" preserveAspectRatio="none"><path id="threadPath"/></svg>
+      <figure class="step"><img src="img/thread-1-observe.jpg" alt="Observation sketches of a pump bottle"><figcaption><span>01 · Observe</span>I started by drawing an ordinary object until I really saw it.</figcaption></figure>
+      <figure class="step"><img src="img/thread-2-layer.jpg" alt="Wire composition built from the bottle's layers"><figcaption><span>02 · Layer</span>Then I broke it into foreground, middle and background, and rebuilt it in wire.</figcaption></figure>
+      <figure class="step"><img src="img/thread-3-assemble.jpg" alt="Module 2 kit-of-parts wall"><figcaption><span>03 · Assemble</span>A limited kit of parts taught me how pieces make space.</figcaption></figure>
+      <figure class="step"><img src="img/thread-4-inhabit.jpg" alt="Scale figure inside the Module 2 wall"><figcaption><span>04 · Inhabit</span>Placing figures inside the wall showed me where people would gather.</figcaption></figure>
+      <figure class="step"><img src="img/thread-5-build.jpg" alt="Final café model from above"><figcaption><span>05 · Build</span>The wall’s L became a café about light and gathering.</figcaption></figure>
+    </div>
+  </div>
 </section>
 
 <section class="model" id="model" data-model="module2.stl" data-mode="order" data-start="215" data-size="8.2">
@@ -101,6 +159,30 @@
     <div class="caption"><div class="num"></div><h2></h2><p></p></div>
   </div>
 </section>
+
+<!-- ===== ITERATIONS: the café growing as you scroll ===== -->
+<section class="iters" id="iterations">
+  <div class="sticky">
+    <div class="iter-stage" id="iterStage">
+      <img src="img/iter-1.jpg" alt="Iteration 1: two folded walls" class="on">
+      <img src="img/iter-2.jpg" alt="Iteration 2: a raised framed room">
+      <img src="img/iter-3.jpg" alt="Iteration 3: the roof reaches the wall">
+      <img src="img/iter-4.jpg" alt="Iteration 4: slats filter the light">
+    </div>
+    <div class="iter-text">
+      <div class="num">ITERATIONS</div>
+      <h2>How the café <em>grew</em></h2>
+      <ol id="iterList">
+        <li class="on"><b>01 · Two folded walls</b><p>I started from the L of my Module 2 wall.</p></li>
+        <li><b>02 · A framed room</b><p>A room lifts above the entry so people can look out.</p></li>
+        <li><b>03 · The roof reaches</b><p>One plane ties the room to the back wall and shelters the space below.</p></li>
+        <li><b>04 · Light through slats</b><p>Slats turn daylight into stripes across the floor.</p></li>
+      </ol>
+      <div class="ibar"><i id="iterBar"></i></div>
+    </div>
+  </div>
+</section>
+
 
 <section class="open" id="portfolio">
   <a class="cover" id="cover" href="portfolio.html" aria-label="Open the portfolio"></a>
@@ -301,6 +383,54 @@ const viewers=[...document.querySelectorAll("section.model")].map(Viewer).filter
 const readAll=()=>viewers.forEach(v=>v.read());
 window.addEventListener("scroll",readAll,{passive:true}); window.addEventListener("resize",readAll);
 readAll(); (function loop(){ viewers.forEach(v=>v.tick()); requestAnimationFrame(loop); })();
+
+/* ===== the thread: cards slide sideways and a line draws between them ===== */
+(function(){
+  const sec=document.getElementById("thread"), track=document.getElementById("track");
+  const steps=[...track.querySelectorAll(".step")], svg=document.getElementById("threadLine"), path=document.getElementById("threadPath");
+  let len=0, dots=[];
+  function buildLine(){
+    // a gentle line that passes just above each image, from card to card
+    // the line runs between each image and its caption, with a dot at every step
+    const pts=steps.map(s=>{ const im=s.querySelector("img"); return [s.offsetLeft+10, s.offsetTop+im.offsetHeight+9]; });
+    let d=`M ${pts[0][0]-60} ${pts[0][1]}`;
+    pts.forEach(([x,y])=>{ d+=` L ${x} ${y}`; });
+    d+=` L ${pts[pts.length-1][0]+steps[0].offsetWidth} ${pts[pts.length-1][1]}`;
+    path.setAttribute("d",d); len=path.getTotalLength();
+    svg.querySelectorAll("circle").forEach(c=>c.remove());
+    dots=pts.map(([x,y])=>{ const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+      c.setAttribute("cx",x); c.setAttribute("cy",y); c.setAttribute("r",4); svg.appendChild(c); return c; });
+    path.style.strokeDasharray=len; path.style.strokeDashoffset=len;
+  }
+  function update(){
+    const r=sec.getBoundingClientRect(), total=sec.offsetHeight-innerHeight;
+    const p=Math.min(1,Math.max(0,-r.top/total));
+    const maxShift=track.scrollWidth-innerWidth+40;
+    track.style.transform=`translateX(${-p*Math.max(0,maxShift)}px)`;
+    path.style.strokeDashoffset=len*(1-p);
+    const active=Math.round(p*(steps.length-1));
+    steps.forEach((s,i)=>s.classList.toggle("on",i<=active));
+    dots.forEach((c,i)=>c.classList.toggle("on",i<=active));
+  }
+  addEventListener("load",()=>{buildLine();update();});
+  addEventListener("resize",()=>{buildLine();update();});
+  addEventListener("scroll",update,{passive:true});
+  buildLine(); update();
+})();
+
+/* ===== iterations: photos swap in place as you scroll ===== */
+(function(){
+  const sec=document.getElementById("iterations"), imgs=[...document.querySelectorAll("#iterStage img")];
+  const items=[...document.querySelectorAll("#iterList li")], bar=document.getElementById("iterBar");
+  function update(){
+    const r=sec.getBoundingClientRect(), total=sec.offsetHeight-innerHeight;
+    const p=Math.min(1,Math.max(0,-r.top/total)), i=Math.min(imgs.length-1,Math.floor(p*imgs.length*0.999));
+    imgs.forEach((im,k)=>im.classList.toggle("on",k===i));
+    items.forEach((li,k)=>li.classList.toggle("on",k===i));
+    bar.style.width=(p*100)+"%";
+  }
+  addEventListener("scroll",update,{passive:true}); update();
+})();
 
 /* cover image for the portfolio link */
 const probe=new Image();
