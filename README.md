@@ -20,15 +20,6 @@ The flipbook shows the portfolio as a booklet. On a computer the pages turn like
 
 The site counts the pages on its own, so you don't need to edit any code when you add or remove pages.
 
-## 2. Put it on GitHub Pages
-
-1. Create a new public repository on GitHub, for example `portfolio`.
-2. Upload `index.html`, `portfolio.html`, `README.md` and the `pages` folder. On the repository page, click **Add file → Upload files** and drag them in.
-3. Go to **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then pick **main** and **/(root)**, and click **Save**.
-4. After a minute or two the site is live at `https://YOUR-USERNAME.github.io/portfolio/`.
-
-To update the site later, upload new page images with the same file names. They overwrite the old ones.
-
 ## Controls
 
 - **Arrow keys** or the **← →** buttons turn pages.
@@ -45,6 +36,3 @@ In `index.html`, near the top of the script:
 - `ELEVATION`, `SPIN` and `START_ANGLE` control the camera.
 - `Z_UP` is for files where Z points up, as in Shapr3D. Set it to `false` if the model appears on its side.
 
-## Editing the text
-
-The headline and intro are in the `<section class="hero">` part of `index.html`. The flipbook title is in the `<header>` of `portfolio.html`.
